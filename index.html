@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Погода</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="aiu-logo.png" />
+</head>
+<body>
+  <!-- Светящиеся пятна на фоне -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <main class="card">
+    <div class="title-row">
+      <h1>Погода 🌍</h1>
+      <button id="unitBtn" class="pill small">°C</button>
+    </div>
+
+    <div class="controls">
+      <input id="cityInput" placeholder="Введите город, например Бишкек" />
+      <button id="searchBtn" class="pill main">Найти</button>
+    </div>
+
+    <div class="quick">
+      <button class="pill city" data-city="Бишкек">Бишкек</button>
+      <button class="pill city" data-city="Ош">Ош</button>
+      <button class="pill city" data-city="Москва">Москва</button>
+      <button class="pill city" data-city="Алматы">Алматы</button>
+      <button class="pill city" data-city="Дубай">Дубай</button>
+      <button class="pill city" data-city="Токио">Токио</button>
+      <button id="randomBtn" class="pill purple">🎲 Случайный</button>
+    </div>
+
+    <p id="loader" class="hidden">Загрузка…</p>
+    <p id="error" class="error hidden"></p>
+
+    <section id="result" class="hidden">
+      <div class="hero">
+        <div class="hero-left">
+          <h2 id="cityName"></h2>
+          <p id="weatherText" class="wtext"></p>
+          <p id="tip" class="tip"></p>
+        </div>
+        <div class="hero-right">
+          <div id="weatherEmoji" class="bigemoji"></div>
+          <div id="temperature" class="temp"></div>
+        </div>
+      </div>
+
+      <div class="chips">
+        <div class="chip"><span>🌡️ Ощущается</span><b id="feels"></b></div>
+        <div class="chip"><span>💨 Ветер</span><b><span id="wind"></span> м/с</b></div>
+        <div class="chip"><span>💧 Влажность</span><b><span id="humidity"></span>%</b></div>
+        <div class="chip"><span>🌅 Рассвет</span><b id="sunrise"></b></div>
+        <div class="chip"><span>🌇 Закат</span><b id="sunset"></b></div>
+        <div class="chip"><span>⬆️ Сегодня макс</span><b id="todayMax"></b></div>
+      </div>
+
+      <h3>Прогноз на 5 дней</h3>
+      <div id="forecast" class="forecast"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

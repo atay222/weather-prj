@@ -1,0 +1,246 @@
+* {
+  box-sizing: border-box;
+}
+
+/* Один постоянный фон (не меняется от погоды) */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Nunito", Arial, sans-serif;
+  color: #f1f5f9;
+  background: linear-gradient(135deg, #0f172a, #1e1b4b 50%, #312e81);
+  background-attachment: fixed;
+}
+
+/* Светящиеся пятна на фоне */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  pointer-events: none;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+.orb1 { width: 360px; height: 360px; background: #06b6d4; top: -100px; left: -80px; }
+.orb2 { width: 320px; height: 320px; background: #ec4899; bottom: -80px; right: -60px; animation-delay: -6s; }
+.orb3 { width: 240px; height: 240px; background: #8b5cf6; top: 40%; left: 55%; animation-delay: -10s; }
+
+@keyframes drift {
+  to { transform: translate(70px, 50px) scale(1.15); }
+}
+
+/* Карточка из «матового стекла» */
+.card {
+  position: relative;
+  width: min(820px, 92%);
+  margin: 30px auto;
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 32px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 800;
+}
+
+h3 {
+  margin: 30px 0 12px;
+  font-size: 20px;
+}
+
+/* Кнопки */
+.pill {
+  padding: 12px 20px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  color: white;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.pill:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+.pill:active {
+  transform: scale(0.95);
+}
+.main   { background: linear-gradient(135deg, #06b6d4, #8b5cf6); }
+.purple { background: linear-gradient(135deg, #8b5cf6, #ec4899); padding: 8px 16px; font-size: 14px; }
+.small  { background: linear-gradient(135deg, #f59e0b, #f97316); padding: 8px 16px; }
+.city   { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); padding: 8px 16px; font-size: 14px; }
+.city:hover { background: rgba(255, 255, 255, 0.2); }
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.controls input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 20px;
+  font-family: inherit;
+  font-size: 16px;
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+.controls input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+.controls input:focus {
+  outline: none;
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25);
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.hidden {
+  display: none;
+}
+
+.error {
+  margin-top: 14px;
+  padding: 12px 16px;
+  color: #fecaca;
+  background: rgba(239, 68, 68, 0.25);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  border-radius: 16px;
+}
+
+/* Главный блок с погодой */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  padding: 26px 30px;
+  background: linear-gradient(135deg, #0ea5e9, #8b5cf6 60%, #ec4899);
+  border-radius: 28px;
+  box-shadow: 0 16px 40px rgba(139, 92, 246, 0.4);
+}
+.hero h2 {
+  margin: 0;
+  font-size: 30px;
+}
+.wtext {
+  margin: 6px 0 14px;
+  font-size: 20px;
+}
+.tip {
+  display: inline-block;
+  margin: 0;
+  padding: 8px 14px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+}
+.hero-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bigemoji {
+  font-size: 90px;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  50% { transform: translateY(-10px) rotate(4deg); }
+}
+.temp {
+  font-size: 88px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Плашки с деталями */
+.chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+.chip {
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+}
+.chip span {
+  font-size: 14px;
+  opacity: 0.75;
+}
+.chip b {
+  display: block;
+  margin-top: 4px;
+  font-size: 22px;
+}
+
+/* Прогноз */
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.day {
+  padding: 16px 6px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  transition: transform 0.2s, background 0.2s;
+}
+.day:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.14);
+}
+.day.today {
+  background: linear-gradient(160deg, #0ea5e9, #8b5cf6);
+  border-color: transparent;
+}
+.day .emoji {
+  margin: 8px 0;
+  font-size: 36px;
+}
+.day small {
+  display: block;
+  min-height: 34px;
+  opacity: 0.8;
+}
+
+@media (max-width: 640px) {
+  .card { padding: 20px; }
+  .hero { padding: 20px; }
+  .chips { grid-template-columns: repeat(2, 1fr); }
+  .forecast { grid-template-columns: repeat(2, 1fr); }
+  .temp { font-size: 64px; }
+  .bigemoji { font-size: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb, .bigemoji { animation: none; }
+}
